@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protect by A9X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070e;
+      --card: rgba(15, 21, 38, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(129, 140, 248, 0.14), transparent 40%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      padding: 20px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 470px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .brand svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 26px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .optional-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(5, 7, 14, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .domain-prefix {
+      padding: 0 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .input-box .domain-prefix + input {
+      padding-left: 4px;
+    }
+
+    input::placeholder {
+      color: #475569;
+    }
+
+    .custom-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+      padding: 2px 0;
+      font-family: inherit;
+    }
+
+    .custom-toggle:hover {
+      opacity: 0.85;
+    }
+
+    .custom-wrap {
+      display: none;
+      margin-bottom: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .custom-wrap.open {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040814;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 10px 25px -8px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fda4af;
+      font-size: 13.5px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .result-link-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(5, 7, 14, 0.6);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .result-link-row a {
+      flex: 1;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--success);
+      color: #022c22;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .btn-copy:hover {
+      opacity: 0.9;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="brand">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        Protect by A9X
+      </div>
+
+      <h1>লিংক প্রটেক্ট করুন</h1>
+      <p class="subtitle">আপনার মূল লিংক দিন এবং সেকেন্ডেই তৈরি করুন একদম ছোট ও ডাইরেক্ট শর্ট লিংক।</p>
+
+      <div class="field-group">
+        <div class="label-row">
+          <span>আপনার লিংক</span>
+        </div>
+        <div class="input-box">
+          <input type="url" id="urlInput" placeholder="https://example.com/your-link" autocomplete="off" />
+        </div>
+      </div>
+
+      <button type="button" class="custom-toggle" onclick="toggleCustom()">
+        <span id="toggleIcon">+</span> নিজের মতো কাস্টম নাম দিতে চান?
+      </button>
+
+      <div class="custom-wrap" id="customWrap">
+        <div class="label-row">
+          <span>কাস্টম নাম</span>
+          <span class="optional-tag">ঐচ্ছিক (খালি রাখলে অটো ছোট হবে)</span>
+        </div>
+        <div class="input-box">
+          <span class="domain-prefix" id="domainPrefix"></span>
+          <input type="text" id="customInput" placeholder="যেমন: movie1 বা vip" autocomplete="off" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="submitBtn" onclick="createProtectedLink()">
+        প্রটেক্ট ও শর্ট করুন
+      </button>
+
+      <div class="error-msg" id="errorBox"></div>
+
+      <div class="result-card" id="resultCard">
+        <div class="result-top">
+          <span>✓ লিংক রেডি (Direct Redirect)</span>
+          <span>A9X Shield</span>
+        </div>
+        <div class="result-link-row">
+          <a id="shortLinkAnchor" href="#" target="_blank"></a>
+          <button type="button" class="btn-copy" id="copyBtn" onclick="copyShortLink()">কপি</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">Powered by Protect by A9X • Instant Zero-Screen Redirect</div>
+  </div>
+
+  <script>
+    document.getElementById('domainPrefix').innerText = window.location.host + '/';
+    let currentShortUrl = '';
+
+    function toggleCustom() {
+      const wrap = document.getElementById('customWrap');
+      const icon = document.getElementById('toggleIcon');
+      wrap.classList.toggle('open');
+      icon.innerText = wrap.classList.contains('open') ? '−' : '+';
+    }
+
+    async function createProtectedLink() {
+      const url = document.getElementById('urlInput').value.trim();
+      const customCode = document.getElementById('customInput').value.trim();
+      const btn = document.getElementById('submitBtn');
+      const errorBox = document.getElementById('errorBox');
+      const resultCard = document.getElementById('resultCard');
+
+      errorBox.style.display = 'none';
+      resultCard.style.display = 'none';
+
+      if (!url) {
+        errorBox.innerText = 'দয়া করে আপনার মূল লিংকটি দিন।';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = 'তৈরি হচ্ছে...';
+
+      try {
+        const res = await fetch('/api/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, customCode })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          currentShortUrl = data.shortUrl;
+          const anchor = document.getElementById('shortLinkAnchor');
+          anchor.href = currentShortUrl;
+          anchor.innerText = currentShortUrl;
+          document.getElementById('copyBtn').innerText = 'কপি';
+          resultCard.style.display = 'block';
+        } else {
+          errorBox.innerText = data.error || 'লিংক তৈরি করা যায়নি।';
+          errorBox.style.display = 'block';
+        }
+      } catch {
+        errorBox.innerText = 'সার্ভারের সাথে সংযোগ পাওয়া যায়নি।';
+        errorBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'প্রটেক্ট ও শর্ট করুন';
+      }
+    }
+
+    function copyShortLink() {
+      if (!currentShortUrl) return;
+      navigator.clipboard.writeText(currentShortUrl).then(() => {
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.innerText = 'কপি হয়েছে ✓';
+        setTimeout(() => {
+          copyBtn.innerText = 'কপি';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
